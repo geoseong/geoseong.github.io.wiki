@@ -90,13 +90,16 @@ postgres=>
 ### 데이터베이스 추가하기
 ```
 postgres=> CREATE DATABASE test;
+CREATE DATABASE
 ```
 
 특정 유저에게 DB의 모든 권한 부여하기
 > GRANT ALL PRIVILEGES ON DATABASE [database] TO [role(user)];
 ```
 postgres=> GRANT ALL PRIVILEGES ON DATABASE test TO test;
+GRANT
 postgres=> \connect test
+You are now connected to database "test" as user "test".
 ```
 
 ### 데이터베이스 관련 리스트 보는 커맨드
@@ -106,7 +109,7 @@ postgres=> \list
 ```
 테이블 리스트 보기
 ```
-postgres=> \dt 
+postgres=> \dt
 ```
 특정 database로 연결하기
 ```
