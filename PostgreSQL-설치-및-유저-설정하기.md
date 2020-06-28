@@ -14,14 +14,24 @@ psql: error: could not connect to server: FATAL:  password authentication failed
 ```
 
 그래서 지우기로 했다.
+
 [stackoverflow.com: PosgreSQL 완벽히 지우는 방법](https://stackoverflow.com/a/51611627/8026431)
 
 ## brew를 통한 설치 및 세팅
-
+### 설치
 ```
 $ brew install postgresql
+```
+### 서비스 시작
+```
 $ brew services start postgresql
+```
+### 사용자 생성
+```
 $ createuser -P -s <userId>
+```
+### psql 접속 및 데이터베이스 생성
+```
 $ psql postgres
 postgres=# CREATE DATABASE <databaseName>;
 ```
