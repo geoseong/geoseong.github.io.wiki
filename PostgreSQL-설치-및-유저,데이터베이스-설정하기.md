@@ -53,7 +53,6 @@ CREATE ROLE
 권한 부여하기
 ```
 postgres=# ALTER ROLE test CREATEDB;
-postgres=# \du 
 ```
 
 지원되는 Permission모음:
@@ -74,4 +73,42 @@ postgres=# \du
  Role name |                         Attributes                         | Member of 
 -----------+------------------------------------------------------------+-----------
  geoseong  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+ test      | Create DB                                                  | {}
+```
+
+추가한 사용자로 접속하기
+```
+$ psql postgres -U test
+psql (12.3)
+Type "help" for help.
+
+postgres=> 
+```
+- 보면 `postgres=#` 가 아니라 `postgres=>` 로 바뀐 것을 확인 할 수 있다.
+- `#` 는 superuser 라는 뜻이고, `>` 는 superuser가 아니라는 것이다
+
+### 데이터베이스 추가하기
+```
+postgres=> CREATE DATABASE test;
+```
+
+특정 유저에게 DB의 모든 권한 부여하기
+> GRANT ALL PRIVILEGES ON DATABASE [database] TO [role(user)];
+```
+postgres=> GRANT ALL PRIVILEGES ON DATABASE test TO test;
+postgres=> \connect test
+```
+
+### 데이터베이스 관련 리스트 보는 커맨드
+데이터베이스 리스트 보기
+```
+postgres=> \list 
+```
+테이블 리스트 보기
+```
+postgres=> \dt 
+```
+특정 database로 연결하기
+```
+postgres=> \connect test <- 'test' DB로 연결
 ```
